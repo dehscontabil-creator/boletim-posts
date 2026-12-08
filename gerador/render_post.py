@@ -34,6 +34,9 @@ MARCAS = {
         "logo": BASE / "assets" / "logo-dehs-claro-letras.png",
         "slogan": "SOLUÇÕES CONTÁBEIS",  # substitui o "Soluções Comerciais" da logo original
         "logo_solto": True,  # logo direto sobre o fundo, sem caixa branca
+        # O logo estilizado tem o E "grudado" no D e, no celular, parece "DHS".
+        # Por isso o nome vai escrito em letras normais, legível em qualquer tela.
+        "logo_texto": "DEHS",
         "fundo": "#06293f", "fundo2": "#041d2e", "destaque": "#c7d7ee",
         "texto": "#ffffff", "suave": "#c9d3de", "cartao": "#ffffff",
         "cartao_txt": "#314256", "urgente": "#b42318",
@@ -46,6 +49,11 @@ MARCAS = {
 
 
 def logo_html(m):
+    if m.get("logo_texto"):
+        slogan = m.get("slogan", "")
+        letras = "".join(f"<span>{html.escape(ch) if ch != ' ' else '&nbsp;'}</span>" for ch in slogan)
+        return (f'<div class="logo-solto"><div class="logo-nome">{html.escape(m["logo_texto"])}</div>'
+                f'<div class="slogan">{letras}</div></div>')
     p = Path(m["logo"])
     if p.exists():
         mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
@@ -80,7 +88,8 @@ body{{width:1080px;height:1350px;font-family:Inter,'DejaVu Sans',sans-serif;
 .logo img{{height:60px;display:block}}
 .logo-solto{{display:inline-flex;flex-direction:column;align-items:stretch}}
 .logo-solto img{{height:118px;display:block}}
-.slogan{{display:flex;justify-content:space-between;margin-top:9px;font:300 13px Inter,sans-serif;color:#d1d2d4}}
+.logo-nome{{font:800 104px/0.95 Montserrat,Inter,sans-serif;letter-spacing:10px;margin-right:-10px;color:#d1d2d4}}
+.slogan{{display:flex;justify-content:space-between;margin-top:9px;font:400 16px Inter,sans-serif;color:#d1d2d4}}
 .logo-txt{{color:{m['cartao_txt']};font:800 30px Montserrat,Inter,sans-serif;letter-spacing:3px}}
 .data{{font-size:26px;color:{m['suave']};font-weight:600}}
 .kicker{{margin-top:44px;font-size:26px;font-weight:700;letter-spacing:4px;color:{m['destaque']};text-transform:uppercase}}
