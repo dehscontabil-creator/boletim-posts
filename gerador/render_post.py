@@ -31,7 +31,8 @@ MARCAS = {
     },
     "dehs": {
         "nome": "DEHS CONTÁBIL",
-        "logo": BASE / "assets" / "logo-dehs-claro.png",
+        "logo": BASE / "assets" / "logo-dehs-claro-letras.png",
+        "slogan": "SOLUÇÕES CONTÁBEIS",  # substitui o "Soluções Comerciais" da logo original
         "logo_solto": True,  # logo direto sobre o fundo, sem caixa branca
         "fundo": "#06293f", "fundo2": "#041d2e", "destaque": "#c7d7ee",
         "texto": "#ffffff", "suave": "#c9d3de", "cartao": "#ffffff",
@@ -50,7 +51,10 @@ def logo_html(m):
         mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
         b64 = base64.b64encode(p.read_bytes()).decode()
         if m.get("logo_solto"):
-            return f'<div class="logo-solto"><img src="data:{mime};base64,{b64}"></div>'
+            slogan = m.get("slogan", "")
+            letras = "".join(f"<span>{html.escape(ch) if ch != ' ' else '&nbsp;'}</span>" for ch in slogan)
+            return (f'<div class="logo-solto"><img src="data:{mime};base64,{b64}">'
+                    f'<div class="slogan">{letras}</div></div>')
         return f'<div class="logo"><img src="data:{mime};base64,{b64}"></div>'
     return f'<div class="logo logo-txt">{html.escape(m["nome"])}</div>'
 
@@ -74,7 +78,9 @@ body{{width:1080px;height:1350px;font-family:Inter,'DejaVu Sans',sans-serif;
 .top{{display:flex;justify-content:space-between;align-items:center}}
 .logo{{background:#fff;border-radius:{'40px' if moderno else '10px'};padding:14px 26px;display:flex;align-items:center}}
 .logo img{{height:60px;display:block}}
-.logo-solto img{{height:136px;display:block}}
+.logo-solto{{display:inline-flex;flex-direction:column;align-items:stretch}}
+.logo-solto img{{height:118px;display:block}}
+.slogan{{display:flex;justify-content:space-between;margin-top:9px;font:300 13px Inter,sans-serif;color:#d1d2d4}}
 .logo-txt{{color:{m['cartao_txt']};font:800 30px Montserrat,Inter,sans-serif;letter-spacing:3px}}
 .data{{font-size:26px;color:{m['suave']};font-weight:600}}
 .kicker{{margin-top:44px;font-size:26px;font-weight:700;letter-spacing:4px;color:{m['destaque']};text-transform:uppercase}}
