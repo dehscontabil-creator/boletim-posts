@@ -31,13 +31,15 @@ MARCAS = {
     },
     "dehs": {
         "nome": "DEHS CONTÁBIL",
-        "logo": BASE / "assets" / "logo-dehs.png",  # se não existir, usa o nome em texto
-        "fundo": "#0f3d3a", "fundo2": "#0a2b29", "destaque": "#3ec6a8",
-        "texto": "#ffffff", "suave": "#b9d9d3", "cartao": "#ffffff",
-        "cartao_txt": "#0f3d3a", "urgente": "#c2410c",
+        "logo": BASE / "assets" / "logo-dehs-claro.png",
+        "logo_solto": True,  # logo direto sobre o fundo, sem caixa branca
+        "fundo": "#06293f", "fundo2": "#041d2e", "destaque": "#c7d7ee",
+        "texto": "#ffffff", "suave": "#c9d3de", "cartao": "#ffffff",
+        "cartao_txt": "#314256", "urgente": "#b42318",
         "titulo_font": "Montserrat, Inter, sans-serif",
-        "contato": "@davialves646 · Mato Grosso do Sul",
+        "contato": "Mato Grosso do Sul",
         "estilo": "moderno",
+        "padrao": True,  # textura em losango da papelaria
     },
 }
 
@@ -47,6 +49,8 @@ def logo_html(m):
     if p.exists():
         mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
         b64 = base64.b64encode(p.read_bytes()).decode()
+        if m.get("logo_solto"):
+            return f'<div class="logo-solto"><img src="data:{mime};base64,{b64}"></div>'
         return f'<div class="logo"><img src="data:{mime};base64,{b64}"></div>'
     return f'<div class="logo logo-txt">{html.escape(m["nome"])}</div>'
 
@@ -64,15 +68,16 @@ def montar(c, m):
 body{{width:1080px;height:1350px;font-family:Inter,'DejaVu Sans',sans-serif;
  background:{m['fundo']};color:{m['texto']};position:relative;overflow:hidden}}
 .bg{{position:absolute;inset:0;background:
- {'radial-gradient(circle at 100% 0%, '+m['destaque']+'33 0, transparent 45%),' if moderno else ''}
+ {'repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 2px, transparent 2px 46px), repeating-linear-gradient(-45deg, rgba(255,255,255,.045) 0 2px, transparent 2px 46px),' if m.get('padrao') else ''}
  linear-gradient(160deg,{m['fundo']} 0%,{m['fundo2']} 100%)}}
 .wrap{{position:relative;padding:60px 72px 56px;height:100%;display:flex;flex-direction:column}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
 .logo{{background:#fff;border-radius:{'40px' if moderno else '10px'};padding:14px 26px;display:flex;align-items:center}}
 .logo img{{height:60px;display:block}}
+.logo-solto img{{height:136px;display:block}}
 .logo-txt{{color:{m['cartao_txt']};font:800 30px Montserrat,Inter,sans-serif;letter-spacing:3px}}
 .data{{font-size:26px;color:{m['suave']};font-weight:600}}
-.kicker{{margin-top:56px;font-size:26px;font-weight:700;letter-spacing:4px;color:{m['destaque']};text-transform:uppercase}}
+.kicker{{margin-top:44px;font-size:26px;font-weight:700;letter-spacing:4px;color:{m['destaque']};text-transform:uppercase}}
 .titulo{{margin-top:12px;font:{'800' if moderno else '700'} 72px/1.05 {m['titulo_font']}}}
 .barra{{width:120px;height:8px;background:{m['destaque']};margin:26px 0 24px;border-radius:4px}}
 .resumo{{font-size:31px;line-height:1.4;color:{m['suave']}}}
